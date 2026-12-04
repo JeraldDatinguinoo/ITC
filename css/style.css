@@ -1924,3 +1924,126 @@ body:has(#theme-christmas:checked) .menu-card-copy h3 { color:#fffdf9; }
 body:has(#theme-dark:checked) .menu-card-price,
 body:has(#theme-halloween:checked) .menu-card-price,
 body:has(#theme-christmas:checked) .menu-card-price { color:#f5e9dc; }
+
+
+/* Seasonal decorations and contrast fixes */
+body::before,
+body::after {
+  position:fixed;
+  z-index:4;
+  right:18px;
+  pointer-events:none;
+  line-height:1;
+  opacity:.88;
+  filter:drop-shadow(0 3px 5px #0005);
+}
+body::before {
+  content:"";
+  bottom:74px;
+  font-size:36px;
+}
+body::after {
+  content:"";
+  bottom:28px;
+  font-size:30px;
+}
+
+/* Dark mode: warm night-sky details and readable supporting text. */
+body:has(#theme-dark:checked)::before { content:"✦"; color:#e5b17e; }
+body:has(#theme-dark:checked)::after { content:"☾"; color:#f5eee5; }
+body:has(#theme-dark:checked) .hero-copy>p:not(.eyebrow),
+body:has(#theme-dark:checked) .feature-copy>p:not(.eyebrow),
+body:has(#theme-dark:checked) .opening-small,
+body:has(#theme-dark:checked) .menu-masthead-note p,
+body:has(#theme-dark:checked) .board-topline,
+body:has(#theme-dark:checked) .category-heading h2,
+body:has(#theme-dark:checked) .category-heading>span,
+body:has(#theme-dark:checked) .menu-footnote,
+body:has(#theme-dark:checked) .addon-list p,
+body:has(#theme-dark:checked) .addon-list span,
+body:has(#theme-dark:checked) .section-heading h2,
+body:has(#theme-dark:checked) .home-menu-row p,
+body:has(#theme-dark:checked) .site-footer p,
+body:has(#theme-dark:checked) .contact-detail,
+body:has(#theme-dark:checked) .contact-detail p,
+body:has(#theme-dark:checked) .contact-detail small,
+body:has(#theme-dark:checked) .post-content,
+body:has(#theme-dark:checked) .post-comments p,
+body:has(#theme-dark:checked) .comment-line p { color:#e8ddd1; }
+body:has(#theme-dark:checked) .menu-jump-links a {
+  background:#49352b;
+  color:#fff4e7;
+  border-color:#8e705b;
+}
+
+/* Halloween: pumpkins, bats, purple surfaces, and clear orange/cream text. */
+body:has(#theme-halloween:checked)::before { content:"🎃"; }
+body:has(#theme-halloween:checked)::after { content:"🦇"; color:#ff9b3d; }
+body:has(#theme-halloween:checked) .hero-copy>p:not(.eyebrow),
+body:has(#theme-halloween:checked) .feature-copy>p:not(.eyebrow),
+body:has(#theme-halloween:checked) .opening-small,
+body:has(#theme-halloween:checked) .menu-masthead-note p,
+body:has(#theme-halloween:checked) .board-topline,
+body:has(#theme-halloween:checked) .category-heading h2,
+body:has(#theme-halloween:checked) .category-heading>span,
+body:has(#theme-halloween:checked) .menu-footnote,
+body:has(#theme-halloween:checked) .addon-list p,
+body:has(#theme-halloween:checked) .addon-list span,
+body:has(#theme-halloween:checked) .section-heading h2,
+body:has(#theme-halloween:checked) .home-menu-row p,
+body:has(#theme-halloween:checked) .site-footer p,
+body:has(#theme-halloween:checked) .contact-detail,
+body:has(#theme-halloween:checked) .contact-detail p,
+body:has(#theme-halloween:checked) .contact-detail small,
+body:has(#theme-halloween:checked) .post-content,
+body:has(#theme-halloween:checked) .post-comments p,
+body:has(#theme-halloween:checked) .comment-line p { color:#f5e9d8; }
+body:has(#theme-halloween:checked) .menu-jump-links a {
+  background:#493052;
+  color:#fff3df;
+  border-color:#9a70ad;
+}
+body:has(#theme-halloween:checked) .menu-jump-links a:hover,
+body:has(#theme-halloween:checked) .menu-jump-links a:focus-visible {
+  background:#a64f35;
+  color:#fffdf9;
+}
+
+/* Christmas: evergreen, holly red, gold, and festive tree/snowflake details. */
+body:has(#theme-christmas:checked)::before { content:"🎄"; }
+body:has(#theme-christmas:checked)::after { content:"❄"; color:#b9473c; }
+body:has(#theme-christmas:checked) .hero-copy>p:not(.eyebrow),
+body:has(#theme-christmas:checked) .feature-copy>p:not(.eyebrow),
+body:has(#theme-christmas:checked) .opening-small,
+body:has(#theme-christmas:checked) .menu-masthead-note p,
+body:has(#theme-christmas:checked) .board-topline,
+body:has(#theme-christmas:checked) .category-heading h2,
+body:has(#theme-christmas:checked) .category-heading>span,
+body:has(#theme-christmas:checked) .menu-footnote,
+body:has(#theme-christmas:checked) .addon-list p,
+body:has(#theme-christmas:checked) .addon-list span,
+body:has(#theme-christmas:checked) .section-heading h2,
+body:has(#theme-christmas:checked) .home-menu-row p,
+body:has(#theme-christmas:checked) .site-footer p,
+body:has(#theme-christmas:checked) .contact-detail,
+body:has(#theme-christmas:checked) .contact-detail p,
+body:has(#theme-christmas:checked) .contact-detail small,
+body:has(#theme-christmas:checked) .post-content,
+body:has(#theme-christmas:checked) .post-comments p,
+body:has(#theme-christmas:checked) .comment-line p { color:#244b3b; }
+body:has(#theme-christmas:checked) .menu-jump-links a {
+  background:#174936;
+  color:#fffaf0;
+  border-color:#b9473c;
+}
+body:has(#theme-christmas:checked) .menu-jump-links a:hover,
+body:has(#theme-christmas:checked) .menu-jump-links a:focus-visible {
+  background:#b33d35;
+  color:#fffaf0;
+}
+
+/* Keep seasonal decorations away from small screens and reduced-motion users. */
+@media(max-width:560px) {
+  body::before { right:12px; bottom:62px; font-size:29px; }
+  body::after { right:14px; bottom:25px; font-size:24px; }
+}
