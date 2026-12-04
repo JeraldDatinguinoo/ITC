@@ -1914,3 +1914,11 @@ body:has(#theme-christmas:checked) .contact-detail { border-color:#c9b9a4; }
 @media(prefers-reduced-motion:reduce) {
   .menu-card-image { transition:none; }
 }
+
+/* Keep card captions legible in every seasonal theme. */
+body:has(#theme-dark:checked) .menu-card-copy h3,
+body:has(#theme-halloween:checked) .menu-card-copy h3,
+body:has(#theme-christmas:checked) .menu-card-copy h3 { color:#fffdf9; }
+body:has(#theme-dark:checked) .menu-card-price,
+body:has(#theme-halloween:checked) .menu-card-price,
+body:has(#theme-christmas:checked) .menu-card-price { color:#f5e9dc; }
