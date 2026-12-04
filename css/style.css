@@ -1488,8 +1488,42 @@ body.page-leave {
 
 .account-modal { display:none; }
 .account-modal:target { display:grid; }
-.menu-jump-links { display:flex; flex-wrap:wrap; gap:10px 22px; padding:15px 0; border-bottom:1px solid #d8cbbd; }
-.menu-jump-links a { color:#a64f35; font:11px Courier New,monospace; border-bottom:1px solid #b18a4b; padding-bottom:4px; }
+/* Clear, easy-to-spot menu category shortcuts */
+.menu-jump-links {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  padding:18px 0 22px;
+  border-bottom:1px solid #d8cbbd;
+}
+.menu-jump-links a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:11px 14px;
+  color:#fffdf9;
+  background:#38251d;
+  border:1px solid #75665b;
+  border-bottom:3px solid #b18a4b;
+  text-align:center;
+  text-decoration:none;
+  font: bold 12px Arial,sans-serif;
+  letter-spacing:.2px;
+  transition:background .2s ease,transform .2s ease,border-color .2s ease;
+}
+.menu-jump-links a:hover,
+.menu-jump-links a:focus-visible {
+  color:#fffdf9;
+  background:#a64f35;
+  border-color:#d4a16d;
+  transform:translateY(-2px);
+  outline:2px solid #b18a4b;
+  outline-offset:2px;
+}
+@media(max-width:700px) {
+  .menu-jump-links { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 .menu-category { scroll-margin-top:20px; }
 
 
@@ -1555,23 +1589,6 @@ small,
 /* Header theme picker and a clearer Menu shortcut */
 .header-inner { gap:18px; }
 .main-nav { gap:18px; }
-.main-nav a.menu-nav-link {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:8px 13px;
-  color:#fff8ed;
-  background:#a64f35;
-  border:1px solid #c77a5f;
-  border-radius:2px;
-  font-weight:700;
-}
-.main-nav a.menu-nav-link:hover,
-.main-nav a.menu-nav-link[aria-current="page"] {
-  color:#fff;
-  background:#8f3f29;
-  border-color:#d49a65;
-}
 .theme-picker { position:relative; flex:0 0 auto; font-size:11px; }
 .theme-picker summary {
   display:flex;
@@ -1699,7 +1716,6 @@ body:has(#theme-halloween:checked) .menu-category,
 body:has(#theme-halloween:checked) .home-menu-list,
 body:has(#theme-halloween:checked) .home-menu-row,
 body:has(#theme-halloween:checked) .contact-detail { border-color:#60476f; }
-body:has(#theme-halloween:checked) .main-nav a.menu-nav-link { background:#d96a1b; border-color:#f5a34e; }
 
 /* Christmas theme */
 body:has(#theme-christmas:checked) { background:#f6f0e5; color:#18392d; background-image:none; }
@@ -1741,7 +1757,6 @@ body:has(#theme-christmas:checked) .menu-category,
 body:has(#theme-christmas:checked) .home-menu-list,
 body:has(#theme-christmas:checked) .home-menu-row,
 body:has(#theme-christmas:checked) .contact-detail { border-color:#c9b9a4; }
-body:has(#theme-christmas:checked) .main-nav a.menu-nav-link { background:#b33d35; border-color:#d77a62; }
 
 @media(max-width:800px) {
   .header-inner { gap:12px; }
