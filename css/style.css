@@ -1831,9 +1831,8 @@ body:has(#theme-christmas:checked) .contact-detail { border-color:#c9b9a4; }
 .menu-category { padding:34px 0 28px; }
 .menu-category .category-heading { margin-bottom:14px; }
 .menu-card-track {
-  display:grid;
-  grid-auto-flow:column;
-  grid-auto-columns:clamp(154px,18vw,190px);
+  display:flex;
+  align-items:stretch;
   gap:16px;
   overflow-x:auto;
   overflow-y:hidden;
@@ -1845,7 +1844,10 @@ body:has(#theme-christmas:checked) .contact-detail { border-color:#c9b9a4; }
 }
 .menu-card {
   position:relative;
-  height:246px;
+  flex:0 0 190px;
+  width:190px;
+  aspect-ratio:3 / 4;
+  height:auto;
   overflow:hidden;
   border:1px solid #d8cbbd;
   border-radius:14px;
@@ -1905,8 +1907,8 @@ body:has(#theme-christmas:checked) .contact-detail { border-color:#c9b9a4; }
 .menu-card:hover .menu-card-image { transform:scale(1.045); }
 .menu-card:focus-within { outline:2px solid #b18a4b; outline-offset:3px; }
 @media(max-width:700px) {
-  .menu-card-track { grid-auto-columns:154px; gap:12px; }
-  .menu-card { height:218px; border-radius:13px; }
+  .menu-card-track { gap:12px; }
+  .menu-card { flex-basis:154px; width:154px; border-radius:13px; }
   .menu-card-copy { padding:32px 10px 11px; }
   .menu-card-copy h3 { font-size:14px; }
   .menu-card-price { font-size:9px; }
