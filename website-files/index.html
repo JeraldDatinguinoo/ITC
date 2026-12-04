@@ -20,10 +20,19 @@
     <nav class="main-nav" aria-label="Main navigation">
       <a href="/" aria-current="page">Home</a>
       <a href="/about">Our story</a>
-      <a href="/menu">Menu</a>
+      <a class="menu-nav-link" href="/menu">Menu</a>
       <a href="/community">The tambayan</a>
       <a href="/contact">Find us</a>
-    <a class="account-nav-button" href="#login-modal">Log in</a></nav>
+    <a class="account-nav-button" href="#login-modal">Log in</a>
+      <details class="theme-picker">
+        <summary aria-label="Choose website theme"><span class="theme-picker-icon">◐</span> Theme <span class="theme-caret">▾</span></summary>
+        <div class="theme-options" aria-label="Website themes">
+          <label><input type="radio" name="site-theme" id="theme-light" checked><span>☀</span> Light</label>
+          <label><input type="radio" name="site-theme" id="theme-dark"><span>☾</span> Dark</label>
+          <label><input type="radio" name="site-theme" id="theme-halloween"><span>♜</span> Halloween</label>
+          <label><input type="radio" name="site-theme" id="theme-christmas"><span>✦</span> Christmas</label>
+        </div>
+      </details></nav>
   </div>
 </header>
 <main>
